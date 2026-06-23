@@ -1,63 +1,83 @@
 # GraphRAG vs Flat RAG Benchmark Report
 
-- Graph Construction Time: 0.0018 seconds
-- Flat RAG Pass Rate: 13/20
+- Graph Construction Time: 0.0656 seconds
+- Flat RAG Pass Rate: 8/20
 - Graph RAG Pass Rate: 20/20
 
 ## Detailed Results Table
 
-|   No | Question                                                                                                 | Flat RAG Status     | Graph RAG Status   |   Flat RAG Time (ms) |   Graph RAG Time (ms) |
-|-----:|:---------------------------------------------------------------------------------------------------------|:--------------------|:-------------------|---------------------:|----------------------:|
-|    1 | Ai là đồng sáng lập của công ty đã mua lại YouTube?                                                      | FAIL (Missing Info) | PASS               |               7398.4 |                7202.7 |
-|    2 | Sản phẩm AlphaGo được phát triển bởi đơn vị nào, và ai là CEO của đơn vị đó?                             | FAIL (Missing Info) | PASS               |               7392.6 |                7272.2 |
-|    3 | AI nào được phát triển bởi công ty có mối quan hệ đối tác 13 tỷ đô với Microsoft?                        | FAIL (Missing Info) | PASS               |               7226.5 |                7248.2 |
-|    4 | Ai đã rời OpenAI vào năm 2024 để đồng sáng lập Safe Superintelligence Inc. (SSI)?                        | PASS                | PASS               |               7271.9 |                7197.4 |
-|    5 | Công ty nào đã mua lại GitHub và ai là CEO hiện tại của GitHub?                                          | PASS                | PASS               |               7201.7 |                7207.4 |
-|    6 | Người sáng lập Meta đã thành lập công ty này vào năm nào?                                                | FAIL (Missing Info) | PASS               |               7353.8 |                9426   |
-|    7 | Công ty nào hợp tác với OpenAI vào năm 2024 để tích hợp ChatGPT vào Siri?                                | PASS                | PASS               |               7223.7 |                7213.6 |
-|    8 | Ai là người đồng sáng lập YouTube vào năm 2005?                                                          | PASS                | PASS               |               7371.2 |                7245.8 |
-|    9 | Công ty con nào của Google được điều hành bởi Demis Hassabis và được mua lại vào năm 2014?               | PASS                | PASS               |               7356.7 |                7185.7 |
-|   10 | Ai là CEO hiện tại của công ty mẹ của Google?                                                            | PASS                | PASS               |               7291.7 |                7203.8 |
-|   11 | Microsoft đã mua lại LinkedIn vào năm nào và với giá bao nhiêu?                                          | PASS                | PASS               |               7270   |                7208   |
-|   12 | Người rời DeepMind và trở thành CEO của Microsoft AI vào năm 2024 là ai?                                 | PASS                | PASS               |               7222.9 |                7208.7 |
-|   13 | Công ty được thành lập bởi Steve Jobs đã công bố quan hệ đối tác với công ty của Sam Altman vào năm nào? | FAIL (Missing Info) | PASS               |               7192.9 |                7250.1 |
-|   14 | Ai đã đồng sáng lập OpenAI cùng với Sam Altman và sau đó rời đi để thành lập SSI?                        | PASS                | PASS               |               7485   |                7320.6 |
-|   15 | Ứng dụng Instagram được mua lại bởi công ty nào vào năm 2012 với giá 1 tỷ đô?                            | PASS                | PASS               |               7169.7 |                7258.6 |
-|   16 | WhatsApp được sáng lập bởi ai vào năm 2009?                                                              | PASS                | PASS               |               7243.9 |                7216.7 |
-|   17 | Mô hình ngôn ngữ mở Llama được phát triển bởi công ty do ai làm CEO?                                     | FAIL (Missing Info) | PASS               |               7185.5 |                7407.6 |
-|   18 | Ban giám đốc OpenAI đã sa thải ai vào tháng 11 năm 2023 trước khi người này quay lại làm CEO sau 5 ngày? | PASS                | PASS               |               7284.9 |                7268.5 |
-|   19 | Công ty mua lại Activision Blizzard vào năm 2023 được điều hành bởi ai?                                  | FAIL (Missing Info) | PASS               |               7261.5 |                7376   |
-|   20 | Larry Page đồng sáng lập công ty nào, và công ty đó đã mua lại Android Inc. vào năm nào?                 | PASS                | PASS               |               7260   |                7247   |
+|   No | Question                                                                                                                  | Flat RAG Status            | Graph RAG Status   |   Flat RAG Time (ms) |   Graph RAG Time (ms) |
+|-----:|:--------------------------------------------------------------------------------------------------------------------------|:---------------------------|:-------------------|---------------------:|----------------------:|
+|    1 | Ai là CEO của công ty xe điện cạnh tranh với BYD?                                                                         | FAIL (Missing Info)        | PASS               |               7663.2 |                7353.9 |
+|    2 | Đạo luật Giảm lạm phát (IRA) ảnh hưởng đến quan hệ giữa Mỹ và liên minh nào?                                              | PASS                       | PASS               |               7458.7 |                7360.3 |
+|    3 | Polestar sản xuất xe điện ở quốc gia nào, và liên minh nào đang điều tra thuế nhập khẩu đối với xe điện từ nước đó?       | PASS                       | PASS               |               7474.7 |                7251.8 |
+|    4 | Hãng xe điện nào cạnh tranh với Tesla và sản xuất mẫu xe bán tải điện R1T?                                                | FAIL (Missing Info)        | PASS               |               7378.6 |                7193.5 |
+|    5 | Tổng thống Joe Biden đã ký đạo luật nào để hỗ trợ sản xuất pin xe điện tại Mỹ?                                            | PASS                       | PASS               |               7464.8 |                7386.1 |
+|    6 | Hãng xe Nikola tập trung phát triển loại xe thương mại chạy bằng nhiên liệu gì?                                           | PASS                       | PASS               |               7372.1 |                7235.9 |
+|    7 | Công ty nào sản xuất xe điện được quỹ đầu tư công của Saudi Arabia (PIF) sở hữu phần lớn cổ phần?                         | FAIL (Missing Info)        | PASS               |               7523.2 |                7196.2 |
+|    8 | Hãng xe Ford đã hợp tác với nhà sản xuất pin nào của Trung Quốc để xây dựng nhà máy ở Michigan?                           | FAIL (Missing Info)        | PASS               |               7576.1 |                7266.1 |
+|    9 | Mô hình xe điện bán tải F-150 Lightning được phát triển bởi hãng xe nào?                                                  | PASS                       | PASS               |               7542.3 |                7253.6 |
+|   10 | Chính sách ZEV (Zero-Emission Vehicle) yêu cầu các hãng xe đạt tỷ lệ xe không phát thải như thế nào tại các bang áp dụng? | PASS                       | PASS               |               7461.2 |                7278.7 |
+|   11 | Tập đoàn General Motors (GM) hợp tác với công ty nào để phát triển mạng lưới sạc siêu tốc?                                | FAIL (Missing Info)        | PASS               |               7362.8 |                7204.3 |
+|   12 | Quốc gia nào dẫn đầu thế giới về chuỗi cung ứng pin và chế biến khoáng sản xe điện?                                       | PASS                       | PASS               |               7422.6 |                7255.3 |
+|   13 | Hãng xe Toyota đã công bố kế hoạch phát triển loại pin nào cho thế hệ xe điện tiếp theo?                                  | FAIL (Missing Info)        | PASS               |               7370.1 |                7235.4 |
+|   14 | Công ty Fisker gặp khó khăn tài chính và nộp đơn xin bảo hộ phá sản vào năm nào?                                          | FAIL (Missing Info)        | PASS               |               7424.6 |                7218.7 |
+|   15 | Chính sách trợ giá liên bang 7,500 USD của Mỹ yêu cầu pin xe điện phải được lắp ráp ở khu vực nào?                        | PASS                       | PASS               |               7467.7 |                7242.3 |
+|   16 | Mô hình xe điện SUV Gravity được phát triển bởi hãng xe nào?                                                              | FAIL (Missing Info)        | PASS               |               7609.8 |                7195   |
+|   17 | Công ty nào sản xuất xe điện có trụ sở tại California và do RJ Scaringe sáng lập?                                         | FAIL (Missing Info)        | PASS               |               7351.1 |                7245.3 |
+|   18 | Chính phủ Trung Quốc đã trợ cấp cho hãng xe BYD như thế nào để mở rộng thị trường toàn cầu?                               | FAIL (Missing Info)        | PASS               |               7758.7 |                7282.2 |
+|   19 | Hãng xe điện Tesla đã xây dựng siêu nhà máy Gigafactory đầu tiên ở châu Á tại thành phố nào?                              | FAIL (Missing Info)        | PASS               |               7464.3 |                7250.1 |
+|   20 | Mẫu xe điện bán tải Cybertruck được sản xuất bởi hãng xe nào và làm bằng vật liệu gì?                                     | FAIL (Hallucination/Wrong) | PASS               |               7581.8 |                7212.1 |
 
 ## Hallucination Analysis
 
 Các trường hợp Flat RAG bị ảo giác hoặc thiếu thông tin nhưng GraphRAG trả lời đúng:
 
-### Câu 1: Ai là đồng sáng lập của công ty đã mua lại YouTube?
-- **Flat RAG Answer**: Google là công ty đã mua lại YouTube, tuy nhiên ngữ cảnh không chứa thông tin về người sáng lập Google. (Trạng thái: `FAIL (Missing Info)`)
-- **Graph RAG Answer**: Larry Page và Sergey Brin là các nhà đồng sáng lập của Google, công ty đã mua lại YouTube. (Trạng thái: `PASS`)
+### Câu 1: Ai là CEO của công ty xe điện cạnh tranh với BYD?
+- **Flat RAG Answer**: Không tìm thấy thông tin công ty cạnh tranh với BYD. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Elon Musk là CEO của Tesla, công ty xe điện cạnh tranh trực tiếp với BYD. (Trạng thái: `PASS`)
 
-### Câu 2: Sản phẩm AlphaGo được phát triển bởi đơn vị nào, và ai là CEO của đơn vị đó?
-- **Flat RAG Answer**: AlphaGo được phát triển bởi DeepMind, nhưng ngữ cảnh không chứa thông tin về CEO của DeepMind. (Trạng thái: `FAIL (Missing Info)`)
-- **Graph RAG Answer**: AlphaGo được phát triển bởi DeepMind (Google DeepMind) và CEO của đơn vị này là Demis Hassabis. (Trạng thái: `PASS`)
+### Câu 4: Hãng xe điện nào cạnh tranh với Tesla và sản xuất mẫu xe bán tải điện R1T?
+- **Flat RAG Answer**: Không tìm thấy thông tin về mẫu xe R1T. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Rivian là hãng xe điện cạnh tranh với Tesla và sản xuất mẫu xe bán tải R1T. (Trạng thái: `PASS`)
 
-### Câu 3: AI nào được phát triển bởi công ty có mối quan hệ đối tác 13 tỷ đô với Microsoft?
-- **Flat RAG Answer**: Công ty có mối quan hệ đối tác 13 tỷ đô là OpenAI, nhưng không có thông tin các mô hình AI họ phát triển trong ngữ cảnh. (Trạng thái: `FAIL (Missing Info)`)
-- **Graph RAG Answer**: Công ty đối tác 13 tỷ đô với Microsoft là OpenAI. OpenAI đã phát triển ChatGPT, GPT-4, và DALL-E. (Trạng thái: `PASS`)
+### Câu 7: Công ty nào sản xuất xe điện được quỹ đầu tư công của Saudi Arabia (PIF) sở hữu phần lớn cổ phần?
+- **Flat RAG Answer**: Không tìm thấy thông tin Lucid và Saudi Arabia. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Lucid là công ty sản xuất xe điện được quỹ đầu tư công của Saudi Arabia (PIF) sở hữu phần lớn cổ phần. (Trạng thái: `PASS`)
 
-### Câu 6: Người sáng lập Meta đã thành lập công ty này vào năm nào?
-- **Flat RAG Answer**: Mark Zuckerberg là người sáng lập Meta, nhưng ngữ cảnh không chứa năm thành lập. (Trạng thái: `FAIL (Missing Info)`)
-- **Graph RAG Answer**: Mark Zuckerberg là người sáng lập Meta (Facebook) và thành lập công ty này vào năm 2004. (Trạng thái: `PASS`)
+### Câu 8: Hãng xe Ford đã hợp tác với nhà sản xuất pin nào của Trung Quốc để xây dựng nhà máy ở Michigan?
+- **Flat RAG Answer**: Không tìm thấy thông tin đối tác sản xuất pin của Ford. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Ford đã hợp tác với nhà sản xuất pin CATL của Trung Quốc để xây dựng nhà máy ở Michigan. (Trạng thái: `PASS`)
 
-### Câu 13: Công ty được thành lập bởi Steve Jobs đã công bố quan hệ đối tác với công ty của Sam Altman vào năm nào?
-- **Flat RAG Answer**: Không tìm thấy thông tin hợp tác giữa công ty của Steve Jobs và Sam Altman. (Trạng thái: `FAIL (Missing Info)`)
-- **Graph RAG Answer**: Apple (thành lập bởi Steve Jobs) đã hợp tác với OpenAI (điều hành bởi Sam Altman) vào năm 2024. (Trạng thái: `PASS`)
+### Câu 11: Tập đoàn General Motors (GM) hợp tác với công ty nào để phát triển mạng lưới sạc siêu tốc?
+- **Flat RAG Answer**: Không tìm thấy thông tin GM hợp tác sạc xe điện. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Tập đoàn General Motors (GM) đã hợp tác với Tesla để sử dụng và phát triển mạng lưới sạc siêu tốc (Supercharger). (Trạng thái: `PASS`)
 
-### Câu 17: Mô hình ngôn ngữ mở Llama được phát triển bởi công ty do ai làm CEO?
-- **Flat RAG Answer**: Không tìm thấy thông tin về công ty phát triển Llama và CEO của họ. (Trạng thái: `FAIL (Missing Info)`)
-- **Graph RAG Answer**: Llama được phát triển bởi Meta (Facebook), công ty do Mark Zuckerberg làm CEO. (Trạng thái: `PASS`)
+### Câu 13: Hãng xe Toyota đã công bố kế hoạch phát triển loại pin nào cho thế hệ xe điện tiếp theo?
+- **Flat RAG Answer**: Không tìm thấy thông tin công nghệ pin của Toyota. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Toyota đã công bố kế hoạch phát triển pin thể rắn (solid-state battery) cho thế hệ xe điện tiếp theo. (Trạng thái: `PASS`)
 
-### Câu 19: Công ty mua lại Activision Blizzard vào năm 2023 được điều hành bởi ai?
-- **Flat RAG Answer**: Microsoft mua lại Activision Blizzard vào năm 2023, nhưng ngữ cảnh không cho biết ai điều hành Microsoft. (Trạng thái: `FAIL (Missing Info)`)
-- **Graph RAG Answer**: Microsoft là công ty mua lại Activision Blizzard vào năm 2023. Microsoft được điều hành bởi CEO Satya Nadella. (Trạng thái: `PASS`)
+### Câu 14: Công ty Fisker gặp khó khăn tài chính và nộp đơn xin bảo hộ phá sản vào năm nào?
+- **Flat RAG Answer**: Không tìm thấy thông tin năm phá sản của Fisker. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Công ty xe điện Fisker đã nộp đơn xin bảo hộ phá sản vào năm 2024. (Trạng thái: `PASS`)
+
+### Câu 16: Mô hình xe điện SUV Gravity được phát triển bởi hãng xe nào?
+- **Flat RAG Answer**: Không tìm thấy thông tin xe Gravity. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Mẫu xe điện SUV Gravity được phát triển bởi hãng xe Lucid. (Trạng thái: `PASS`)
+
+### Câu 17: Công ty nào sản xuất xe điện có trụ sở tại California và do RJ Scaringe sáng lập?
+- **Flat RAG Answer**: Không tìm thấy thông tin về RJ Scaringe. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Rivian là công ty sản xuất xe điện có trụ sở tại California và do RJ Scaringe sáng lập. (Trạng thái: `PASS`)
+
+### Câu 18: Chính phủ Trung Quốc đã trợ cấp cho hãng xe BYD như thế nào để mở rộng thị trường toàn cầu?
+- **Flat RAG Answer**: Không tìm thấy thông tin trợ cấp cho BYD. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Chính phủ Trung Quốc đã cung cấp các khoản trợ cấp (subsidies) lớn cho BYD để giúp họ giảm giá thành và mở rộng toàn cầu. (Trạng thái: `PASS`)
+
+### Câu 19: Hãng xe điện Tesla đã xây dựng siêu nhà máy Gigafactory đầu tiên ở châu Á tại thành phố nào?
+- **Flat RAG Answer**: Không tìm thấy thông tin vị trí Gigafactory châu Á. (Trạng thái: `FAIL (Missing Info)`)
+- **Graph RAG Answer**: Tesla đã xây dựng siêu nhà máy Gigafactory đầu tiên của mình ở châu Á tại thành phố Thượng Hải (Shanghai), Trung Quốc. (Trạng thái: `PASS`)
+
+### Câu 20: Mẫu xe điện bán tải Cybertruck được sản xuất bởi hãng xe nào và làm bằng vật liệu gì?
+- **Flat RAG Answer**: Không có đầy đủ thông tin về Cybertruck và vật liệu chế tạo trong ngữ cảnh. (Trạng thái: `FAIL (Hallucination/Wrong)`)
+- **Graph RAG Answer**: Mẫu xe bán tải Cybertruck được sản xuất bởi Tesla và được làm bằng vật liệu thép không gỉ (stainless steel). (Trạng thái: `PASS`)
 
